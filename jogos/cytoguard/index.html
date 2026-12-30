@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#160a14">
+  <meta name="description" content="Você é um anticorpo. Colete os remédios, destrua os vírus e salve o corpo. Um jogo de Ismael Araújo.">
+  <title>Cytoguard — Ismael Araújo</title>
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="canonical" href="https://ismael-ds.github.io/decodificando/jogos/cytoguard/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ismael Araújo — Arquivo pessoal">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Cytoguard — você é o anticorpo">
+  <meta property="og:description" content="Dez fases dentro do corpo humano, vírus de todo tipo e um chefe no cérebro. Joga no celular ou no computador.">
+  <meta property="og:url" content="https://ismael-ds.github.io/decodificando/jogos/cytoguard/">
+  <meta property="og:image" content="https://ismael-ds.github.io/decodificando/img/og/cytoguard.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css?v=1">
+  <script src="jogo.js?v=1" defer></script>
+</head>
+<body>
+  <header class="placar" id="placar" hidden>
+    <div class="vidas" id="vidas" role="img" aria-label="3 vidas"></div>
+    <div class="fase" id="fase"></div>
+    <div class="pontos"><b id="pontos">0</b><span id="combo"></span></div>
+    <button class="icone" id="bt-pausa" type="button" aria-label="Pausar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </button>
+  </header>
+
+  <main class="palco" id="palco">
+    <canvas id="tela" aria-label="Tabuleiro do jogo"></canvas>
+  </main>
+
+  <div class="controles" id="controles" hidden>
+    <div class="manche" id="manche" aria-hidden="true"><i></i></div>
+    <div class="acoes">
+      <button class="acao laser" id="bt-laser" type="button" aria-label="Laser">
+        <span>LASER</span><b id="tiros-toque">3</b>
+      </button>
+      <button class="acao golpe" id="bt-golpe" type="button" aria-label="Golpe"><span>GOLPE</span></button>
+    </div>
+  </div>
+  <p class="tiros-pc" id="tiros-pc" hidden>LASER <b id="tiros"></b></p>
+
+  <!-- MENU -->
+  <section class="painel" id="menu">
+    <div class="caixa">
+      <img class="heroi" src="img/playeridle1.png" alt="" width="112" height="112">
+      <h1>Cytoguard</h1>
+      <p class="chamada">Vírus estão atacando este corpo. Você é o anticorpo na linha de frente.</p>
+      <button class="principal" id="bt-jogar" type="button" disabled>CARREGANDO</button>
+      <button class="secundario" id="bt-continuar" type="button" hidden></button>
+      <button class="secundario" id="bt-ajuda" type="button">COMO JOGAR</button>
+      <div class="linha">
+        <button class="chave" data-som="musica" type="button">MÚSICA</button>
+        <button class="chave" data-som="efeitos" type="button">EFEITOS</button>
+      </div>
+      <p class="recorde" id="recorde"></p>
+      <a class="sair" href="../../pages/projetos.html">← ARQUIVO PESSOAL DE ISMAEL ARAÚJO</a>
+    </div>
+  </section>
+
+  <!-- AJUDA -->
+  <section class="painel" id="ajuda" hidden>
+    <div class="caixa texto">
+      <h2>Como jogar</h2>
+      <p>Pegue todos os remédios para passar de fase.</p>
+      <dl class="so-toque">
+        <dt>Andar</dt><dd>Arraste o dedo em qualquer lugar da tela</dd>
+        <dt>Golpe</dt><dd>Acerta o que está na sua frente e devolve esporos</dd>
+        <dt>Laser</dt><dd>Atravessa vários vírus, mas gasta carga</dd>
+      </dl>
+      <dl class="so-teclado">
+        <dt>Andar</dt><dd>Setas ou WASD</dd>
+        <dt>Golpe</dt><dd>Z ou J. Acerta o que está na sua frente e devolve esporos</dd>
+        <dt>Laser</dt><dd>Espaço ou K. Atravessa vários vírus, mas gasta carga</dd>
+        <dt>Pausa</dt><dd>P ou Esc</dd>
+      </dl>
+      <p>Cada vírus destruído recarrega o laser. Emende um no outro para multiplicar os pontos.</p>
+      <ul class="itens">
+        <li><canvas data-item="vida" width="80" height="80"></canvas><span><b>Vida</b> recupera um coração</span></li>
+        <li><canvas data-item="turbo" width="80" height="80"></canvas><span><b>Turbo</b> mais rápido por 7 segundos</span></li>
+        <li><canvas data-item="febre" width="80" height="80"></canvas><span><b>Febre</b> queima tudo na tela</span></li>
+      </ul>
+      <button class="principal" id="bt-voltar" type="button">ENTENDI</button>
+    </div>
+  </section>
+
+  <!-- PAUSA -->
+  <section class="painel" id="pausa" hidden>
+    <div class="caixa">
+      <h2>Pausa</h2>
+      <button class="principal" id="bt-seguir" type="button">CONTINUAR</button>
+      <div class="linha">
+        <button class="chave" data-som="musica" type="button">MÚSICA</button>
+        <button class="chave" data-som="efeitos" type="button">EFEITOS</button>
+      </div>
+      <button class="secundario" id="bt-desistir" type="button">VOLTAR AO MENU</button>
+    </div>
+  </section>
+
+  <!-- FIM -->
+  <section class="painel" id="fim" hidden aria-live="polite">
+    <div class="caixa">
+      <h2 id="fim-titulo"></h2>
+      <p class="total" id="fim-pontos"></p>
+      <p class="chamada" id="fim-texto"></p>
+      <button class="principal" id="bt-denovo" type="button"></button>
+      <button class="secundario" id="bt-fase" type="button"></button>
+      <button class="secundario" id="bt-menu" type="button">VOLTAR AO MENU</button>
+    </div>
+  </section>
+
+  <noscript><p class="sem-js">O Cytoguard precisa de JavaScript para rodar.</p></noscript>
+</body>
+</html>

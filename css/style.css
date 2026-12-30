@@ -678,3 +678,14 @@ button { font: inherit; }
   .project-links .mono { grid-column: 1 / -1; }
   .text-game { grid-template-columns: 1fr; }
 }
+
+/* Cytoguard */
+.detail-feature + .detail-feature { margin-top: 1rem; }
+.cy-art { position: relative; min-height: 340px; overflow: hidden; background: radial-gradient(circle at 42% 46%, #a8385f, #4a1838 75%); }
+.cy-art img { position: absolute; height: auto; image-rendering: pixelated; }
+.cy-art .cy-heroi { width: 42%; left: 24%; top: 24%; transform: rotate(-58deg); }
+.cy-art .cy-v1 { width: 24%; right: 7%; top: 12%; transform: rotate(12deg); }
+.cy-art .cy-v2 { width: 15%; right: 17%; bottom: 13%; transform: rotate(-16deg); }
+.cy-art .cy-r { width: 17%; left: 7%; bottom: 9%; transform: rotate(24deg); }
+.muted-note a { text-decoration: underline; text-underline-offset: 3px; }
+.muted-note a:hover { color: var(--lime); }
